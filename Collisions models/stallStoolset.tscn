@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://c3385rmgnk2r7"]
+
+[ext_resource type="PackedScene" uid="uid://cprv2bdvpytpf" path="res://Collisions models/stall_2.tscn" id="1_uhxke"]
+[ext_resource type="PackedScene" uid="uid://c1xcsbyaorv28" path="res://Collisions models/stall_stool_2.tscn" id="2_itluc"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="stall2" parent="." instance=ExtResource("1_uhxke")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0104915, -1.19209e-07, 0.00355518)
+
+[node name="stallStool2" parent="." instance=ExtResource("2_itluc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0122693, 1.19209e-07, 0.703199)
+
+[node name="stallStool3" parent="." instance=ExtResource("2_itluc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.542478, 1.19209e-07, 0.248604)
+
+[node name="stallStool4" parent="." instance=ExtResource("2_itluc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.542478, 1.19209e-07, -0.17686)
+
+[node name="stallStool5" parent="." instance=ExtResource("2_itluc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0116881, 1.19209e-07, -0.71675)
+
+[node name="stallStool6" parent="." instance=ExtResource("2_itluc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.430919, 1.19209e-07, -0.248)
+
+[node name="stallStool7" parent="." instance=ExtResource("2_itluc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.430919, 1.19209e-07, 0.18699)

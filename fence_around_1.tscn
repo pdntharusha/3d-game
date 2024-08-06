@@ -1,0 +1,36 @@
+[gd_scene load_steps=3 format=3 uid="uid://dbwou34h5y7xm"]
+
+[ext_resource type="PackedScene" uid="uid://dwc2y1rvtudrv" path="res://FenceAround.tscn" id="1_uodvf"]
+[ext_resource type="PackedScene" uid="uid://dx0bri6krvst5" path="res://script/GLTF format/fence.glb" id="2_jx5qj"]
+
+[node name="FenceAround1" type="Node3D"]
+
+[node name="Node3D4" parent="." instance=ExtResource("1_uodvf")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1.54862, 0, -1, 0, -4.37114e-08, 45.1324, -0.758734, -9.70591)
+
+[node name="Node3D6" parent="." instance=ExtResource("1_uodvf")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1.54862, 0, -1, 0, -4.37114e-08, 42.3802, -0.758734, -16.6667)
+
+[node name="Node3D7" parent="." instance=ExtResource("1_uodvf")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1.54862, 0, -1, 0, -4.37114e-08, 45.1324, -0.758734, -16.6667)
+
+[node name="Node3D8" parent="." instance=ExtResource("1_uodvf")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1.54862, 0, -1, 0, -4.37114e-08, 42.3802, -0.758734, -9.70591)
+
+[node name="Node3D5" parent="." instance=ExtResource("1_uodvf")]
+transform = Transform3D(1, 0, 0, 0, 1.54862, 0, 0, 0, 1, 50.9482, -0.758734, -15.2894)
+
+[node name="fence6" parent="." instance=ExtResource("2_jx5qj")]
+transform = Transform3D(1, 0, 0, 0, 1.549, 0, 0, 0, 1, 51.2976, -0.759, -13.7509)
+
+[node name="fence7" parent="." instance=ExtResource("2_jx5qj")]
+transform = Transform3D(1, 0, 0, 0, 1.549, 0, 0, 0, 1, 51.2976, -0.759, -14.2172)
+
+[node name="fence8" parent="." instance=ExtResource("2_jx5qj")]
+transform = Transform3D(1, 0, 0, 0, 1.549, 0, 0, 0, 1, 51.2976, -0.759, -15.1543)
+
+[node name="fence9" parent="." instance=ExtResource("2_jx5qj")]
+transform = Transform3D(1, 0, 0, 0, 1.549, 0, 0, 0, 1, 51.2976, -0.759, -15.6176)
+
+[node name="fence10" parent="." instance=ExtResource("2_jx5qj")]
+transform = Transform3D(1, 0, 0, 0, 1.549, 0, 0, 0, 1, 51.2976, -0.759, -16.0891)

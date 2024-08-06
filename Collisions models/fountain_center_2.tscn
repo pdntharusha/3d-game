@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://bjngedxaojppi"]
+
+[ext_resource type="PackedScene" uid="uid://bot265cfxg024" path="res://script/GLTF format/fountainCenter.glb" id="1_yxg1s"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_lmmrt"]
+data = PackedVector3Array(0.5, 0, 0.5, -0.5, 0, 0.5, -0.5, 0, -0.5, -0.5, 0, -0.5, 0.5, 0, -0.5, 0.5, 0, 0.5, 0.5, 0.14, 0.5, -0.5, 0.14, 0.5, -0.5, 0.14, -0.5, -0.5, 0.14, -0.5, 0.5, 0.14, -0.5, 0.5, 0.14, 0.5)
+
+[node name="fountainCenter2" instance=ExtResource("1_yxg1s")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="fountainCenter" index="0"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="fountainCenter/StaticBody3D" index="0"]
+shape = SubResource("ConcavePolygonShape3D_lmmrt")

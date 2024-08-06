@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://bp3ugj2yng8m6"]
+
+[ext_resource type="PackedScene" uid="uid://dky3t0oelnh3d" path="res://sketchfab_scene.tscn" id="1_8rf5a"]
+[ext_resource type="Script" path="res://Player1.gd" id="1_aje1v"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_dbplm"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_01set"]
+
+[node name="Player" type="CharacterBody3D"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.639817, 0.254269)
+script = ExtResource("1_aje1v")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0.224306, 0)
+mesh = SubResource("CapsuleMesh_dbplm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0.20563, 0)
+shape = SubResource("CapsuleShape3D_01set")
+
+[node name="Sketchfab_Scene" parent="." instance=ExtResource("1_8rf5a")]
+transform = Transform3D(0.052871, -0.0513782, 0.0445052, 0, 0.0818426, 0.0944817, -0.0342588, -0.0792911, 0.0686841, 0.0930312, 0.249711, -0.143463)
+
+[node name="Node3D" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.511015, 0.0191505)
+
+[node name="Camera3D" type="Camera3D" parent="Node3D"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)

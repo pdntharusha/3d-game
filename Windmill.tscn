@@ -1,0 +1,275 @@
+[gd_scene load_steps=37 format=3 uid="uid://5qvg2pnuysw"]
+
+[ext_resource type="PackedScene" uid="uid://dvxshg4pe7617" path="res://script/GLTF format/wallCornerDiagonalHalf.glb" id="1_em87d"]
+[ext_resource type="PackedScene" uid="uid://ciojaaodwse2o" path="res://script/GLTF format/wallDoorwayRound.glb" id="2_hipv5"]
+[ext_resource type="PackedScene" uid="uid://bdj32qn531est" path="res://Collisions models/wall_corner_diagonal_half_2.tscn" id="2_jplvs"]
+[ext_resource type="PackedScene" uid="uid://bm4cv51mg2i22" path="res://script/GLTF format/wallCornerDiagonal.glb" id="3_mckkj"]
+[ext_resource type="PackedScene" uid="uid://mycwbnvdsbwi" path="res://Collisions models/wall_doorway_round_2.tscn" id="4_p72uk"]
+[ext_resource type="PackedScene" uid="uid://da2iitrh1s8ri" path="res://script/GLTF format/wall.glb" id="4_rkxq0"]
+[ext_resource type="PackedScene" uid="uid://cglwnidul0mp7" path="res://script/GLTF format/planks.glb" id="5_ln5sy"]
+[ext_resource type="PackedScene" uid="uid://dx0bri6krvst5" path="res://script/GLTF format/fence.glb" id="6_e4q78"]
+[ext_resource type="PackedScene" uid="uid://8xknm5fcngx5" path="res://Collisions models/wall_corner_diagonal_2.tscn" id="6_o8mro"]
+[ext_resource type="PackedScene" uid="uid://b02dndfoo4j2" path="res://script/GLTF format/stairsWood.glb" id="7_jkow1"]
+[ext_resource type="PackedScene" uid="uid://bsw6o5qye56pv" path="res://script/GLTF format/planksHalf.glb" id="8_1hi6y"]
+[ext_resource type="PackedScene" uid="uid://c717pvctlbdcd" path="res://Collisions models/wall_2.tscn" id="8_l2fgh"]
+[ext_resource type="PackedScene" uid="uid://dvsyoiddvambd" path="res://script/GLTF format/wallDetailCross.glb" id="9_yqdvy"]
+[ext_resource type="PackedScene" uid="uid://io35a200vo6g" path="res://script/GLTF format/wallWood.glb" id="10_ofg58"]
+[ext_resource type="PackedScene" uid="uid://oodi5twi27kg" path="res://Collisions models/planks_2.tscn" id="10_p0qvw"]
+[ext_resource type="PackedScene" uid="uid://d071lgvhk5b0r" path="res://script/GLTF format/wallWoodCornerDiagonal.glb" id="11_2vagr"]
+[ext_resource type="PackedScene" uid="uid://c7t3k64jrq3i7" path="res://Collisions models/fence_2.tscn" id="12_2h67p"]
+[ext_resource type="PackedScene" uid="uid://c7dg6vv6mryso" path="res://script/GLTF format/wallWoodCornerDiagonalHalf.glb" id="12_63u3v"]
+[ext_resource type="PackedScene" uid="uid://clrgbk2vrk83k" path="res://script/GLTF format/roofHighCornerRound.glb" id="13_gwoyj"]
+[ext_resource type="PackedScene" uid="uid://ywbsrkixtfnr" path="res://Collisions models/stairs_wood_2.tscn" id="14_8a1ao"]
+[ext_resource type="PackedScene" uid="uid://b5w3liw3rve4m" path="res://script/GLTF format/windmill.glb" id="14_u4ro4"]
+[ext_resource type="PackedScene" uid="uid://n1ryvta70nos" path="res://script/GLTF format/wheel.glb" id="15_yio4x"]
+[ext_resource type="PackedScene" uid="uid://cu4k80aul533s" path="res://script/GLTF format/roofHighGableTop.glb" id="16_ctngp"]
+[ext_resource type="PackedScene" uid="uid://b0v4dji4s1btc" path="res://Collisions models/planks_half_2.tscn" id="16_ic46g"]
+[ext_resource type="PackedScene" uid="uid://cgk65cim82mjg" path="res://script/GLTF format/rockSmall.glb" id="17_mtubc"]
+[ext_resource type="PackedScene" uid="uid://cduacpjfonmyg" path="res://Collisions models/wall_detail_cross_2.tscn" id="18_4rk12"]
+[ext_resource type="PackedScene" uid="uid://2dtkl5x36dml" path="res://script/GLTF format/pillarWood.glb" id="18_h6jeu"]
+[ext_resource type="PackedScene" uid="uid://cwv8h4hchsnhc" path="res://Collisions models/wall_wood_2.tscn" id="20_8i2yg"]
+[ext_resource type="PackedScene" uid="uid://cb05ipdcffesc" path="res://Collisions models/wall_wood_corner_diagonal_2.tscn" id="22_bpqfy"]
+[ext_resource type="PackedScene" uid="uid://8rkyht1xw0xr" path="res://Collisions models/wall_wood_corner_diagonal_half_2.tscn" id="24_lfme4"]
+[ext_resource type="PackedScene" uid="uid://bkt2uigiqgpkc" path="res://Collisions models/roof_high_corner_round_2.tscn" id="26_1qssk"]
+[ext_resource type="PackedScene" uid="uid://c0f7qjmq57qjs" path="res://Collisions models/windmill_2.tscn" id="28_m7xhe"]
+[ext_resource type="PackedScene" uid="uid://dwnkss04nd2wm" path="res://Collisions models/wheel_2.tscn" id="30_id1mi"]
+[ext_resource type="PackedScene" uid="uid://bjlxsos3ol5o" path="res://Collisions models/roof_high_gable_top_2.tscn" id="32_6vvx6"]
+[ext_resource type="PackedScene" uid="uid://cr30tfmj4tef4" path="res://Collisions models/rock_small_2.tscn" id="34_4dvqt"]
+[ext_resource type="PackedScene" uid="uid://u7p2hnfgjsv3" path="res://Collisions models/pillar_wood_2.tscn" id="36_lmvst"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="wallCornerDiagonalHalf2" parent="." instance=ExtResource("1_em87d")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.42694, 1, 0.521454)
+
+[node name="wallCornerDiagonalHalf2" parent="wallCornerDiagonalHalf2" instance=ExtResource("2_jplvs")]
+
+[node name="wallCornerDiagonalHalf3" parent="." instance=ExtResource("1_em87d")]
+transform = Transform3D(4.37114e-08, 0, 1, 0, 1, 0, 1, 0, -4.37114e-08, -0.427, 1, -0.482874)
+
+[node name="wallCornerDiagonalHalf2" parent="wallCornerDiagonalHalf3" instance=ExtResource("2_jplvs")]
+
+[node name="wallDoorwayRound2" parent="." instance=ExtResource("2_hipv5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.414045, 1, 0.0212857)
+
+[node name="wallDoorwayRound2" parent="wallDoorwayRound2" instance=ExtResource("4_p72uk")]
+
+[node name="wallCornerDiagonal2" parent="." instance=ExtResource("3_mckkj")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.566375, 1, 0.520545)
+
+[node name="wallCornerDiagonal2" parent="wallCornerDiagonal2" instance=ExtResource("6_o8mro")]
+
+[node name="wallCornerDiagonal3" parent="." instance=ExtResource("3_mckkj")]
+transform = Transform3D(-1, 0, 1.50996e-07, 0, 1, 0, 1.50996e-07, 0, 1, 0.566375, 1, -0.47956)
+
+[node name="wallCornerDiagonal2" parent="wallCornerDiagonal3" instance=ExtResource("6_o8mro")]
+
+[node name="wallCornerDiagonalHalf4" parent="." instance=ExtResource("1_em87d")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.42694, 0, 0.521454)
+
+[node name="wallCornerDiagonal2" parent="wallCornerDiagonalHalf4" instance=ExtResource("6_o8mro")]
+
+[node name="wallCornerDiagonalHalf5" parent="." instance=ExtResource("1_em87d")]
+transform = Transform3D(4.37114e-08, 0, 1, 0, 1, 0, 1, 0, -4.37114e-08, -0.427, 0, -0.482874)
+
+[node name="wallCornerDiagonal2" parent="wallCornerDiagonalHalf5" instance=ExtResource("6_o8mro")]
+
+[node name="wallCornerDiagonal4" parent="." instance=ExtResource("3_mckkj")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.566375, 0, 0.520545)
+
+[node name="wallCornerDiagonal2" parent="wallCornerDiagonal4" instance=ExtResource("6_o8mro")]
+
+[node name="wallCornerDiagonal5" parent="." instance=ExtResource("3_mckkj")]
+transform = Transform3D(-1, 0, 1.50996e-07, 0, 1, 0, 1.50996e-07, 0, 1, 0.566375, 0, -0.47956)
+
+[node name="wallCornerDiagonal2" parent="wallCornerDiagonal5" instance=ExtResource("6_o8mro")]
+
+[node name="wall2" parent="." instance=ExtResource("4_rkxq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.413307, 0, 0.0200181)
+
+[node name="wall2" parent="wall2" instance=ExtResource("8_l2fgh")]
+
+[node name="wall3" parent="." instance=ExtResource("4_rkxq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0975383, 0, 1.39336)
+
+[node name="wall2" parent="wall3" instance=ExtResource("8_l2fgh")]
+
+[node name="wall4" parent="." instance=ExtResource("4_rkxq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.97985, 0, 1.39336)
+
+[node name="wall2" parent="wall4" instance=ExtResource("8_l2fgh")]
+
+[node name="planks2" parent="." instance=ExtResource("5_ln5sy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.928024, 0.942744, 0.0290997)
+
+[node name="planks2" parent="planks2" instance=ExtResource("10_p0qvw")]
+
+[node name="planks5" parent="." instance=ExtResource("5_ln5sy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0781268, 0.942744, 0.472249)
+
+[node name="planks2" parent="planks5" instance=ExtResource("10_p0qvw")]
+
+[node name="planks7" parent="." instance=ExtResource("5_ln5sy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0781268, 0.942744, 0.472249)
+
+[node name="planks2" parent="planks7" instance=ExtResource("10_p0qvw")]
+
+[node name="planks6" parent="." instance=ExtResource("5_ln5sy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0657756, 0.942744, -0.45192)
+
+[node name="planks2" parent="planks6" instance=ExtResource("10_p0qvw")]
+
+[node name="planks4" parent="." instance=ExtResource("5_ln5sy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.935964, 0.942744, -0.450021)
+
+[node name="planks2" parent="planks4" instance=ExtResource("10_p0qvw")]
+
+[node name="planks3" parent="." instance=ExtResource("5_ln5sy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.939275, 0.942744, 0.483032)
+
+[node name="planks2" parent="planks3" instance=ExtResource("10_p0qvw")]
+
+[node name="fence2" parent="." instance=ExtResource("6_e4q78")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.934, 1, 0.484)
+
+[node name="fence2" parent="fence2" instance=ExtResource("12_2h67p")]
+
+[node name="fence4" parent="." instance=ExtResource("6_e4q78")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.934, 1, 0.484)
+
+[node name="fence2" parent="fence4" instance=ExtResource("12_2h67p")]
+
+[node name="fence3" parent="." instance=ExtResource("6_e4q78")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.93448, 1, -0.449692)
+
+[node name="fence2" parent="fence3" instance=ExtResource("12_2h67p")]
+
+[node name="fence5" parent="." instance=ExtResource("6_e4q78")]
+transform = Transform3D(-4.25021e-08, 0, 1, 0, 1, 0, -0.972336, 0, -4.37114e-08, -0.354772, 1, -1.37657)
+
+[node name="fence2" parent="fence5" instance=ExtResource("12_2h67p")]
+
+[node name="stairsWood2" parent="." instance=ExtResource("7_jkow1")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -1.09307, -5.96046e-08, -1.42299)
+
+[node name="stairsWood2" parent="stairsWood2" instance=ExtResource("14_8a1ao")]
+
+[node name="planksHalf2" parent="." instance=ExtResource("8_1hi6y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.039, 0.943, 0.017)
+
+[node name="planksHalf2" parent="planksHalf2" instance=ExtResource("16_ic46g")]
+
+[node name="planksHalf3" parent="." instance=ExtResource("8_1hi6y")]
+transform = Transform3D(0.451069, 0, -0.483129, 0, 1, 0, 0.472, 0, 0.461704, 0.792, 0.943, 0.755)
+
+[node name="planksHalf2" parent="planksHalf3" instance=ExtResource("16_ic46g")]
+
+[node name="planksHalf4" parent="." instance=ExtResource("8_1hi6y")]
+transform = Transform3D(-0.47669, 0, -0.456628, 0, 1, 0, 0.44611, 0, -0.487929, 0.532521, 0.943, -0.430744)
+
+[node name="planksHalf2" parent="planksHalf4" instance=ExtResource("16_ic46g")]
+
+[node name="wallDetailCross2" parent="." instance=ExtResource("9_yqdvy")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0.0921497, 0, 1.39346)
+
+[node name="wallDetailCross2" parent="wallDetailCross2" instance=ExtResource("18_4rk12")]
+
+[node name="wallWood2" parent="." instance=ExtResource("10_ofg58")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.41496, 2, 0.0215755)
+
+[node name="wallWood2" parent="wallWood2" instance=ExtResource("20_8i2yg")]
+
+[node name="wallWoodCornerDiagonal2" parent="." instance=ExtResource("11_2vagr")]
+transform = Transform3D(-1, -8.74228e-08, -8.74228e-08, -8.74228e-08, 1, 0, -8.74228e-08, -7.64274e-15, 1, 0.56404, 2, -0.480481)
+
+[node name="wallWoodCornerDiagonal2" parent="wallWoodCornerDiagonal2" instance=ExtResource("22_bpqfy")]
+
+[node name="wallWoodCornerDiagonal3" parent="." instance=ExtResource("11_2vagr")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.56404, 2, 0.517958)
+
+[node name="wallWoodCornerDiagonal2" parent="wallWoodCornerDiagonal3" instance=ExtResource("22_bpqfy")]
+
+[node name="wallWoodCornerDiagonalHalf2" parent="." instance=ExtResource("12_63u3v")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.42896, 2, 0.516655)
+
+[node name="wallWoodCornerDiagonal2" parent="wallWoodCornerDiagonalHalf2" instance=ExtResource("22_bpqfy")]
+
+[node name="wallWoodCornerDiagonalHalf3" parent="." instance=ExtResource("12_63u3v")]
+transform = Transform3D(-4.37114e-08, -3.82137e-15, 1, -8.74228e-08, 1, 0, 1, 8.74228e-08, 4.37114e-08, -0.42896, 2, -0.481425)
+
+[node name="wallWoodCornerDiagonal2" parent="wallWoodCornerDiagonalHalf3" instance=ExtResource("22_bpqfy")]
+
+[node name="wallWood3" parent="." instance=ExtResource("10_ofg58")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.41496, 3, 0.0215755)
+
+[node name="wallWood2" parent="wallWood3" instance=ExtResource("20_8i2yg")]
+
+[node name="wallWoodCornerDiagonal4" parent="." instance=ExtResource("11_2vagr")]
+transform = Transform3D(-1, -8.74228e-08, -8.74228e-08, -8.74228e-08, 1, 0, -8.74228e-08, -7.64274e-15, 1, 0.56404, 3, -0.480481)
+
+[node name="wallWoodCornerDiagonal2" parent="wallWoodCornerDiagonal4" instance=ExtResource("22_bpqfy")]
+
+[node name="wallWoodCornerDiagonal5" parent="." instance=ExtResource("11_2vagr")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.56404, 3, 0.517958)
+
+[node name="wallWoodCornerDiagonal2" parent="wallWoodCornerDiagonal5" instance=ExtResource("22_bpqfy")]
+
+[node name="wallWoodCornerDiagonalHalf4" parent="." instance=ExtResource("12_63u3v")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.42896, 3, 0.516655)
+
+[node name="wallWoodCornerDiagonalHalf2" parent="wallWoodCornerDiagonalHalf4" instance=ExtResource("24_lfme4")]
+
+[node name="wallWoodCornerDiagonalHalf5" parent="." instance=ExtResource("12_63u3v")]
+transform = Transform3D(-4.37114e-08, -3.82137e-15, 1, -8.74228e-08, 1, 0, 1, 8.74228e-08, 4.37114e-08, -0.42896, 3, -0.481425)
+
+[node name="wallWoodCornerDiagonalHalf2" parent="wallWoodCornerDiagonalHalf5" instance=ExtResource("24_lfme4")]
+
+[node name="roofHighCornerRound2" parent="." instance=ExtResource("13_gwoyj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53942, 4, -0.486323)
+
+[node name="roofHighCornerRound2" parent="roofHighCornerRound2" instance=ExtResource("26_1qssk")]
+
+[node name="roofHighCornerRound3" parent="." instance=ExtResource("13_gwoyj")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -0.459243, 4, -0.486074)
+
+[node name="roofHighCornerRound2" parent="roofHighCornerRound3" instance=ExtResource("26_1qssk")]
+
+[node name="roofHighCornerRound4" parent="." instance=ExtResource("13_gwoyj")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -0.459243, 4, 0.510471)
+
+[node name="roofHighCornerRound2" parent="roofHighCornerRound4" instance=ExtResource("26_1qssk")]
+
+[node name="roofHighCornerRound5" parent="." instance=ExtResource("13_gwoyj")]
+transform = Transform3D(1.19249e-08, 0, -1, 0, 1, 0, 1, 0, 1.19249e-08, 0.540559, 4, 0.512073)
+
+[node name="roofHighCornerRound2" parent="roofHighCornerRound5" instance=ExtResource("26_1qssk")]
+
+[node name="windmill2" parent="." instance=ExtResource("14_u4ro4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.12074, 3, 0.0315847)
+
+[node name="windmill2" parent="windmill2" instance=ExtResource("28_m7xhe")]
+
+[node name="wheel2" parent="." instance=ExtResource("15_yio4x")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0.38609, -0.00316024, 2.31054)
+
+[node name="wheel2" parent="wheel2" instance=ExtResource("30_id1mi")]
+
+[node name="roofHighGableTop2" parent="." instance=ExtResource("16_ctngp")]
+transform = Transform3D(-3.90747e-08, 0, 1, 0, 1, 0, -0.893926, 0, -4.37114e-08, 0.0925182, 1, 1.44657)
+
+[node name="roofHighGableTop2" parent="roofHighGableTop2" instance=ExtResource("32_6vvx6")]
+
+[node name="rockSmall2" parent="." instance=ExtResource("17_mtubc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.10175, -0.0666498, -0.164117)
+
+[node name="rockSmall2" parent="rockSmall2" instance=ExtResource("34_4dvqt")]
+
+[node name="pillarWood2" parent="." instance=ExtResource("18_h6jeu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.36162, 2.38419e-07, 0.753316)
+
+[node name="pillarWood2" parent="pillarWood2" instance=ExtResource("36_lmvst")]
+
+[node name="pillarWood3" parent="." instance=ExtResource("18_h6jeu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.36282, 2.38419e-07, -0.724451)
+
+[node name="pillarWood2" parent="pillarWood3" instance=ExtResource("36_lmvst")]

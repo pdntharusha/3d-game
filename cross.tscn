@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://c1svgqvdea4eg"]
+
+[ext_resource type="PackedScene" uid="uid://csu16v2b1ylbi" path="res://script/GLTF format/wallWoodArch.glb" id="1_roiuq"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="wallWoodArch2" parent="." instance=ExtResource("1_roiuq")]
+transform = Transform3D(-3.78859e-08, 0, -0.088444, 0, 1, 0, 0.866727, 0, -3.86601e-09, -0.394247, 0, 3.75611)
+
+[node name="wallWoodArch3" parent="." instance=ExtResource("1_roiuq")]
+transform = Transform3D(1.82558e-15, -3.33196e-08, -0.0750478, -0.955456, -3.33196e-08, 0, -4.17644e-08, 0.762264, -3.28044e-09, -0.396052, 0.260198, 2.99071)

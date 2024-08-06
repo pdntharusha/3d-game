@@ -1,0 +1,26 @@
+[gd_scene load_steps=2 format=3 uid="uid://bmhwtnhby8uhx"]
+
+[ext_resource type="PackedScene" uid="uid://c0n8qfgujl8ef" path="res://Collisions models/tree_high_round_2.tscn" id="1_q1p14"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="treeHighRound2" parent="." instance=ExtResource("1_q1p14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.66801, 0, -0.0667236)
+
+[node name="treeHighRound3" parent="." instance=ExtResource("1_q1p14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53915, 0, -0.0301929)
+
+[node name="treeHighRound4" parent="." instance=ExtResource("1_q1p14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.519286, 0, -0.0343022)
+
+[node name="treeHighRound5" parent="." instance=ExtResource("1_q1p14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.54507, 0, -0.0334611)
+
+[node name="treeHighRound6" parent="." instance=ExtResource("1_q1p14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.64214, 0, -0.0294521)
+
+[node name="treeHighRound7" parent="." instance=ExtResource("1_q1p14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.81415, 0, -0.0589795)
+
+[node name="treeHighRound8" parent="." instance=ExtResource("1_q1p14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.74816, -5.96046e-08, 0.102071)

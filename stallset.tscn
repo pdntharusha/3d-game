@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://b3c2be3bmen84"]
+
+[ext_resource type="PackedScene" uid="uid://cfg2cur4uqdi8" path="res://Collisions models/stall_bench_2.tscn" id="1_41d8v"]
+[ext_resource type="PackedScene" uid="uid://b55ljjcmxsa24" path="res://Collisions models/stall_green_2.tscn" id="2_uh4ip"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="stallBench2" parent="." instance=ExtResource("1_41d8v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0281289, -1.19209e-07, 1.57667)
+
+[node name="stallBench3" parent="." instance=ExtResource("1_41d8v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.00218, -1.19209e-07, 1.57667)
+
+[node name="stallGreen2" parent="." instance=ExtResource("2_uh4ip")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.492132, -1.19209e-07, 1.58803)

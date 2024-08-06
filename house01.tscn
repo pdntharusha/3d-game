@@ -1,0 +1,86 @@
+[gd_scene load_steps=14 format=3 uid="uid://dv1sc06gjxydg"]
+
+[ext_resource type="PackedScene" uid="uid://dkl70m7dcljd5" path="res://script/GLTF format/bannerGreen.glb" id="2_311qo"]
+[ext_resource type="PackedScene" uid="uid://c01y42mimb5gx" path="res://Collisions models/wall_wood_detail_diagonal_2.tscn" id="2_bva1h"]
+[ext_resource type="PackedScene" uid="uid://b3qakgdtd8wsk" path="res://script/GLTF format/wallWoodDetailDiagonal.glb" id="3_j3m0r"]
+[ext_resource type="PackedScene" uid="uid://durvaowru8yb3" path="res://Collisions models/wall_window_shutters_2.tscn" id="4_3cvxv"]
+[ext_resource type="PackedScene" uid="uid://ctoqw30tbmiok" path="res://script/GLTF format/wallWindowShutters.glb" id="4_ashb1"]
+[ext_resource type="PackedScene" uid="uid://dtauebdyoxgyy" path="res://script/GLTF format/wallDoorwaySquare.glb" id="5_14hal"]
+[ext_resource type="PackedScene" uid="uid://dv0llvjj16oxp" path="res://Collisions models/wall_doorway_square_2.tscn" id="6_8xrpt"]
+[ext_resource type="PackedScene" uid="uid://da2iitrh1s8ri" path="res://script/GLTF format/wall.glb" id="6_j1b0a"]
+[ext_resource type="PackedScene" uid="uid://dkq1tbxwc4424" path="res://script/GLTF format/wallDoor.glb" id="7_3l30k"]
+[ext_resource type="PackedScene" uid="uid://cu4k80aul533s" path="res://script/GLTF format/roofHighGableTop.glb" id="8_bskm4"]
+[ext_resource type="PackedScene" uid="uid://c717pvctlbdcd" path="res://Collisions models/wall_2.tscn" id="8_e1rkl"]
+[ext_resource type="PackedScene" uid="uid://uf4kmuqcu04s" path="res://script/GLTF format/roofHighGable.glb" id="9_nbcou"]
+[ext_resource type="PackedScene" uid="uid://bbwh38tbl2qda" path="res://Collisions models/wall_door_2.tscn" id="10_x0o5e"]
+
+[node name="house" type="Node3D"]
+
+[node name="wallWoodDetailDiagonal2" parent="." instance=ExtResource("3_j3m0r")]
+transform = Transform3D(1.19249e-08, 0, -1, 0, 1, 0, 1, 0, 1.19249e-08, 4.13748, 0, 2.93297)
+
+[node name="wallWoodDetailDiagonal2" parent="wallWoodDetailDiagonal2" instance=ExtResource("2_bva1h")]
+
+[node name="wallWoodDetailDiagonal3" parent="." instance=ExtResource("3_j3m0r")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 4.13857, 0, 1.12824)
+
+[node name="wallWoodDetailDiagonal2" parent="wallWoodDetailDiagonal3" instance=ExtResource("2_bva1h")]
+
+[node name="wallWindowShutters2" parent="." instance=ExtResource("4_ashb1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.13579, 0, 2.92726)
+
+[node name="wallWindowShutters2" parent="wallWindowShutters2" instance=ExtResource("4_3cvxv")]
+
+[node name="wallWindowShutters3" parent="." instance=ExtResource("4_ashb1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1416, 0, 1.12783)
+
+[node name="wallWindowShutters2" parent="wallWindowShutters3" instance=ExtResource("4_3cvxv")]
+
+[node name="wallDoorwaySquare2" parent="." instance=ExtResource("5_14hal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.03729, 0, 2.02891)
+
+[node name="wallDoorwaySquare2" parent="wallDoorwaySquare2" instance=ExtResource("6_8xrpt")]
+
+[node name="wall2" parent="." instance=ExtResource("6_j1b0a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.23932, 0, 1.12388)
+
+[node name="wall2" parent="wall2" instance=ExtResource("8_e1rkl")]
+
+[node name="wall3" parent="." instance=ExtResource("6_j1b0a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.24231, 0, 2.93096)
+
+[node name="wall2" parent="wall3" instance=ExtResource("8_e1rkl")]
+
+[node name="wallDoor2" parent="." instance=ExtResource("7_3l30k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.241, 0, 2.02958)
+
+[node name="wallDoor2" parent="wallDoor2" instance=ExtResource("10_x0o5e")]
+
+[node name="roofHighGableTop2" parent="." instance=ExtResource("8_bskm4")]
+transform = Transform3D(-1.30262e-07, 0, 2.06626, 0, 2, 0, -2.98004, 0, -9.03193e-08, 2.75076, 1, 2.04082)
+
+[node name="roofHighGable2" parent="." instance=ExtResource("9_nbcou")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.139, 1, 2.02719)
+
+[node name="wallWoodDetailDiagonal4" parent="." instance=ExtResource("3_j3m0r")]
+transform = Transform3D(0.0004538, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, -0.0004538, -1.98359e-11, 3.74063, 0.498172, 0.227585)
+
+[node name="wallWoodDetailDiagonal2" parent="wallWoodDetailDiagonal4" instance=ExtResource("2_bva1h")]
+
+[node name="wallWoodDetailDiagonal6" parent="." instance=ExtResource("3_j3m0r")]
+transform = Transform3D(-0.000453636, 1, 4.37114e-08, -4.96165e-16, -4.37114e-08, 1, 1, 0.000453636, 1.98292e-11, 1.74436, 0.498172, 1.1256)
+
+[node name="wallWoodDetailDiagonal2" parent="wallWoodDetailDiagonal6" instance=ExtResource("2_bva1h")]
+
+[node name="wallWoodDetailDiagonal8" parent="." instance=ExtResource("3_j3m0r")]
+transform = Transform3D(0.0004538, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, -0.0004538, -1.98359e-11, 3.73562, 0.498172, 2.93036)
+
+[node name="wallWoodDetailDiagonal2" parent="wallWoodDetailDiagonal8" instance=ExtResource("2_bva1h")]
+
+[node name="wallWoodDetailDiagonal9" parent="." instance=ExtResource("3_j3m0r")]
+transform = Transform3D(-0.000453636, 1, 4.37114e-08, -4.96165e-16, -4.37114e-08, 1, 1, 0.000453636, 1.98292e-11, 1.74436, 0.498172, 3.829)
+
+[node name="wallWoodDetailDiagonal2" parent="wallWoodDetailDiagonal9" instance=ExtResource("2_bva1h")]
+
+[node name="bannerGreen2" parent="." instance=ExtResource("2_311qo")]
+transform = Transform3D(1.00135, 0, 0, 0, 0.628357, 0, 0, 0, 0.557132, 5.04386, 0.951448, 2.02989)
