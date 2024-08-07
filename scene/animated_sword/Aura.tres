@@ -1,0 +1,136 @@
+[gd_resource type="VisualShader" load_steps=13 format=3 uid="uid://d3a3lcj0g1n30"]
+
+[ext_resource type="Texture2D" uid="uid://w0nr5iwf5opq" path="res://scene/animated_sword/textures/sword_mask.png" id="1_yah61"]
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_dbiti"]
+default_input_values = [0, Vector2(0, 0), 1, Vector2(0, 0)]
+op_type = 0
+operator = 2
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_ojufk"]
+output_port_for_preview = 0
+expanded_output_ports = [0]
+texture = ExtResource("1_yah61")
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_eji30"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_rmswq"]
+parameter_name = "aura_color"
+texture_type = 1
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_31ihf"]
+expanded_output_ports = [0]
+source = 5
+texture_type = 1
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_ymri0"]
+parameter_name = "auracolor"
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_8x6hw"]
+parameter_name = "Auraglow"
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_mrehe"]
+default_input_values = [0, Quaternion(0, 0, 0, 0), 1, Quaternion(0, 0, 0, 0)]
+op_type = 2
+operator = 2
+
+[sub_resource type="VisualShaderNodeUVFunc" id="VisualShaderNodeUVFunc_cdmyd"]
+default_input_values = [1, Vector2(1, 1), 2, Vector2(0, 0.03)]
+
+[sub_resource type="VisualShaderNodeVec2Parameter" id="VisualShaderNodeVec2Parameter_x64gl"]
+parameter_name = "speed"
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_es7jl"]
+input_name = "time"
+
+[resource]
+code = "shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_lambert, specular_schlick_ggx, unshaded;
+
+uniform vec4 auracolor : source_color;
+uniform float Auraglow;
+uniform vec2 speed;
+uniform sampler2D aura_color : source_color;
+uniform sampler2D tex_frg_11;
+
+
+
+void fragment() {
+// ColorParameter:3
+	vec4 n_out3p0 = auracolor;
+
+
+// FloatParameter:4
+	float n_out4p0 = Auraglow;
+
+
+// VectorOp:5
+	vec4 n_out5p0 = n_out3p0 * vec4(n_out4p0);
+
+
+// Input:9
+	float n_out9p0 = TIME;
+
+
+// Vector2Parameter:8
+	vec2 n_out8p0 = speed;
+
+
+// VectorOp:10
+	vec2 n_out10p0 = vec2(n_out9p0) * n_out8p0;
+
+
+// UVFunc:7
+	vec2 n_in7p1 = vec2(1.00000, 1.00000);
+	vec2 n_out7p0 = n_out10p0 * n_in7p1 + UV;
+
+
+	vec4 n_out15p0;
+// Texture2D:15
+	n_out15p0 = texture(aura_color, n_out7p0);
+	float n_out15p1 = n_out15p0.r;
+
+
+// Texture2D:11
+	vec4 n_out11p0 = texture(tex_frg_11, UV);
+	float n_out11p1 = n_out11p0.r;
+
+
+// FloatOp:12
+	float n_out12p0 = n_out15p1 * n_out11p1;
+
+
+// Output:0
+	ALBEDO = vec3(n_out5p0.xyz);
+	ALPHA = n_out12p0;
+
+
+}
+"
+graph_offset = Vector2(-521.758, 206.502)
+flags/unshaded = true
+nodes/fragment/0/position = Vector2(640, 180)
+nodes/fragment/3/node = SubResource("VisualShaderNodeColorParameter_ymri0")
+nodes/fragment/3/position = Vector2(-280, 40)
+nodes/fragment/4/node = SubResource("VisualShaderNodeFloatParameter_8x6hw")
+nodes/fragment/4/position = Vector2(-280, 280)
+nodes/fragment/5/node = SubResource("VisualShaderNodeVectorOp_mrehe")
+nodes/fragment/5/position = Vector2(40, 120)
+nodes/fragment/7/node = SubResource("VisualShaderNodeUVFunc_cdmyd")
+nodes/fragment/7/position = Vector2(-460, 560)
+nodes/fragment/8/node = SubResource("VisualShaderNodeVec2Parameter_x64gl")
+nodes/fragment/8/position = Vector2(-740, 700)
+nodes/fragment/9/node = SubResource("VisualShaderNodeInput_es7jl")
+nodes/fragment/9/position = Vector2(-760, 960)
+nodes/fragment/10/node = SubResource("VisualShaderNodeVectorOp_dbiti")
+nodes/fragment/10/position = Vector2(-360, 840)
+nodes/fragment/11/node = SubResource("VisualShaderNodeTexture_ojufk")
+nodes/fragment/11/position = Vector2(-60, 900)
+nodes/fragment/12/node = SubResource("VisualShaderNodeFloatOp_eji30")
+nodes/fragment/12/position = Vector2(360, 640)
+nodes/fragment/13/node = SubResource("VisualShaderNodeTexture2DParameter_rmswq")
+nodes/fragment/13/position = Vector2(-160, 540)
+nodes/fragment/15/node = SubResource("VisualShaderNodeTexture_31ihf")
+nodes/fragment/15/position = Vector2(140, 360)
+nodes/fragment/connections = PackedInt32Array(3, 0, 5, 0, 4, 0, 5, 1, 5, 0, 0, 0, 9, 0, 10, 0, 8, 0, 10, 1, 10, 0, 7, 2, 12, 0, 0, 1, 11, 1, 12, 1, 13, 0, 15, 2, 7, 0, 15, 0, 15, 1, 12, 0)

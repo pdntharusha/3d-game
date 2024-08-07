@@ -9,7 +9,6 @@
 [ext_resource type="Script" path="res://addons/simplegrasstextured/grass.gd" id="4_1o5h7"]
 [ext_resource type="Texture2D" uid="uid://b24fy3hjb71j0" path="res://grassrock/aerial_grass_rock_nor_gl_4k.jpg" id="4_px8mh"]
 [ext_resource type="Texture2D" uid="uid://qa7x5oka4ou8" path="res://grassrock/aerial_grass_rock_rough_4k.jpg" id="5_m2b13"]
-[ext_resource type="PackedScene" uid="uid://dl2ysieu77274" path="res://scene/animated_sword/scene.gltf" id="7_5p07e"]
 [ext_resource type="PackedScene" uid="uid://dv1sc06gjxydg" path="res://house01.tscn" id="9_84vsa"]
 [ext_resource type="PackedScene" uid="uid://dt66fhconmwkm" path="res://script/GLTF format/road.glb" id="10_s51kd"]
 [ext_resource type="PackedScene" uid="uid://d1jd7pawtdfmg" path="res://script/GLTF format/stallGreen.glb" id="12_ob3vj"]
@@ -41,6 +40,7 @@
 [ext_resource type="PackedScene" uid="uid://c1svgqvdea4eg" path="res://cross.tscn" id="44_7w8r7"]
 [ext_resource type="PackedScene" uid="uid://c0n8qfgujl8ef" path="res://Collisions models/tree_high_round_2.tscn" id="45_lhemb"]
 [ext_resource type="PackedScene" uid="uid://bp3ugj2yng8m6" path="res://Player1.tscn" id="45_ptnau"]
+[ext_resource type="PackedScene" uid="uid://birjqww1tguut" path="res://scene/animated_sword/Aura_Sword.tscn" id="46_upyom"]
 [ext_resource type="PackedScene" uid="uid://dwc2y1rvtudrv" path="res://FenceAround.tscn" id="47_k0jdu"]
 [ext_resource type="PackedScene" uid="uid://cnvkqoh1cvuui" path="res://road.tscn" id="48_ohk1c"]
 [ext_resource type="PackedScene" uid="uid://b55ljjcmxsa24" path="res://Collisions models/stall_green_2.tscn" id="49_5xq6x"]
@@ -92,7 +92,7 @@ ao_texture = ExtResource("3_suogj")
 uv1_scale = Vector3(0.2, 0.2, 0.2)
 uv1_triplanar = true
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_mk6xs"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0jjkt"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_x0ytp")
@@ -127,7 +127,7 @@ _surfaces = [{
 "format": 34359742495,
 "index_count": 12,
 "index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 3, 0, 1, 0, 0, 0, 4, 0, 5, 0, 6, 0, 7, 0, 5, 0, 4, 0),
-"material": SubResource("ShaderMaterial_mk6xs"),
+"material": SubResource("ShaderMaterial_0jjkt"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 8,
@@ -145,7 +145,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0323443, 1.1351, 0.564667)
 script = ExtResource("1_6f4ba")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(-0.584958, 0.468679, -0.66194, 0, 0.816138, 0.577857, 0.811064, 0.338022, -0.477406, 0, 1.37317, 0)
+transform = Transform3D(0.00480157, -0.823651, -0.567076, 0.00653772, -0.567045, 0.823661, -0.999967, -0.00766225, 0.00266209, -0.37016, 0.0854005, -0.0518098)
 shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -488,9 +488,6 @@ transform = Transform3D(-1, 0, -1.50996e-07, 0, 0.4, 0, 1.50996e-07, 0, -1, 41.7
 
 [node name="Player" parent="." instance=ExtResource("45_ptnau")]
 transform = Transform3D(0.883655, 0, 0, 0, 1.78665, 0, 0, 0, 2, 0, 0.639817, -2.62511)
-
-[node name="Sketchfab_Scene" parent="." instance=ExtResource("7_5p07e")]
-transform = Transform3D(0.0923143, -0.0152224, 0.0353036, 0, 0.0918274, 0.0395946, -0.0384456, -0.0365515, 0.0847698, 3.83964, -1.025, 18.8944)
 
 [node name="house" parent="." instance=ExtResource("9_84vsa")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 9.20172, -1.025, 21.3133)
@@ -1385,7 +1382,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.3171, -0.99744, 14.2694)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.6876, -0.99744, -0.845298)
 
 [node name="rockWide10" parent="Jungle and Maze" instance=ExtResource("65_ibp8u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.0943, -0.99744, -0.530608)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.7739, -1.02947, 18.2768)
+
+[node name="Aura_Sword" parent="Jungle and Maze/rockWide10" instance=ExtResource("46_upyom")]
+transform = Transform3D(0.3, 0, 0, 0, -0.3, -4.52987e-08, 0, 4.52987e-08, -0.3, 0.0402584, 0.786159, 0.0930882)
 
 [node name="rockSmall11" parent="Jungle and Maze" instance=ExtResource("63_5o4ea")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.7516, -0.99744, -0.910822)
