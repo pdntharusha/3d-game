@@ -45,12 +45,23 @@ HINT_HTML = """<style>
 (function () {
   var hint = document.getElementById("play-hint");
   if (!hint) return;
-  function hide() { hint.classList.add("hidden"); }
-  window.addEventListener("pointerdown", hide, { once: true, capture: true });
-  window.addEventListener("keydown", hide, { once: true, capture: true });
-  document.addEventListener("pointerlockchange", function () {
-    if (document.pointerLockElement) hide();
-  });
+
+  // The hint is shown whenever the cursor is free, and hidden while the game
+  // owns the mouse. Clicking the canvas also hides it, so it still disappears
+  // on browsers that refuse pointer lock.
+  function sync() {
+    if (document.pointerLockElement) hint.classList.add("hidden");
+    else hint.classList.remove("hidden");
+  }
+
+  document.addEventListener("pointerlockchange", sync);
+  var canvas = document.getElementById("canvas");
+  if (canvas) {
+    canvas.addEventListener("pointerdown", function () {
+      hint.classList.add("hidden");
+    });
+  }
+  sync();
 })();
 </script>
 """
