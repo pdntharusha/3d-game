@@ -25,6 +25,9 @@ var bullet = load("res://bullet.tscn")
 #footsteps
 var _step_accum := 0.0
 
+#mouse capture
+var _capture_grace := 0.0
+
 
 
 signal player_hit()
@@ -36,9 +39,11 @@ signal player_hit()
 
 
 func _ready():
-	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	speed = WALK_SPEED  # Initialize speed
 	add_to_group("player")  # lets enemies find the player reliably
+	# Keep the cursor free until the player clicks into the game. Browsers only
+	# grant pointer lock inside a user gesture, so capturing here would fail.
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
 func _unhandled_input(event):
 	if event is InputEventMouseMotion:
@@ -46,11 +51,23 @@ func _unhandled_input(event):
 			head.rotate_y(-event.relative.x * SENSITIVITY)
 			camera.rotate_x(-event.relative.y * SENSITIVITY)
 			camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-40), deg_to_rad(60))
+	elif event.is_action_pressed("ui_cancel"):
+		# Esc hands the cursor back so you can leave the window or alt-tab.
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	elif event is InputEventMouseButton and event.pressed:
+		# Click to capture the mouse and start looking around.
+		if Input.get_mouse_mode() != Input.MOUSE_MODE_CAPTURED:
+			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+			_capture_grace = 0.15
+			get_viewport().set_input_as_handled()
 
 
 func _physics_process(delta):
+	if _capture_grace > 0.0:
+		_capture_grace -= delta
+
 	# Check if the shoot button is being held down
-	if Input.is_action_pressed("shoot"):
+	if Input.is_action_pressed("shoot") and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED and _capture_grace <= 0.0:
 		# Only shoot if the gun animation is not already playing (prevents firing too fast)
 		if !gun_anim.is_playing():
 			gun_anim.play("shoot")
