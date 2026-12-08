@@ -27,6 +27,7 @@ var _step_accum := 0.0
 
 #mouse capture
 var _capture_grace := 0.0
+var _look_active := false
 
 
 
@@ -41,25 +42,41 @@ signal player_hit()
 func _ready():
 	speed = WALK_SPEED  # Initialize speed
 	add_to_group("player")  # lets enemies find the player reliably
-	# Keep the cursor free until the player clicks into the game. Browsers only
-	# grant pointer lock inside a user gesture, so capturing here would fail.
+	# Start with a free cursor: browsers only grant pointer lock during a click,
+	# and on desktop this means the mouse is never trapped in the window.
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
-func _unhandled_input(event):
-	if event is InputEventMouseMotion:
-		if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
-			head.rotate_y(-event.relative.x * SENSITIVITY)
-			camera.rotate_x(-event.relative.y * SENSITIVITY)
-			camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-40), deg_to_rad(60))
-	elif event.is_action_pressed("ui_cancel"):
-		# Esc hands the cursor back so you can leave the window or alt-tab.
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-	elif event is InputEventMouseButton and event.pressed:
-		# Click to capture the mouse and start looking around.
-		if Input.get_mouse_mode() != Input.MOUSE_MODE_CAPTURED:
-			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-			_capture_grace = 0.15
-			get_viewport().set_input_as_handled()
+func _input(event):
+	# Mouse look. Driven by our own flag rather than Input.get_mouse_mode(),
+	# because on the web the browser can hold the pointer lock even when Godot
+	# has not registered it yet.
+	if event is InputEventMouseMotion and _look_active:
+		head.rotate_y(-event.relative.x * SENSITIVITY)
+		camera.rotate_x(-event.relative.y * SENSITIVITY)
+		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-40), deg_to_rad(60))
+		return
+
+	# Click anywhere in the game to grab the mouse.
+	if event is InputEventMouseButton and event.pressed:
+		if not _look_active:
+			_start_look()
+		return
+
+	# Esc always gives the cursor back.
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_ESCAPE or event.is_action_pressed("ui_cancel"):
+			_stop_look()
+
+
+func _start_look() -> void:
+	_look_active = true
+	_capture_grace = 0.15
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+
+func _stop_look() -> void:
+	_look_active = false
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
 
 func _physics_process(delta):
@@ -67,7 +84,7 @@ func _physics_process(delta):
 		_capture_grace -= delta
 
 	# Check if the shoot button is being held down
-	if Input.is_action_pressed("shoot") and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED and _capture_grace <= 0.0:
+	if _look_active and _capture_grace <= 0.0 and Input.is_action_pressed("shoot"):
 		# Only shoot if the gun animation is not already playing (prevents firing too fast)
 		if !gun_anim.is_playing():
 			gun_anim.play("shoot")

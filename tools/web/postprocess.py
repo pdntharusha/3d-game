@@ -59,6 +59,12 @@ HINT_HTML = """<style>
   if (canvas) {
     canvas.addEventListener("pointerdown", function () {
       hint.classList.add("hidden");
+      // Ask for the pointer lock from inside the real click gesture. Godot
+      // processes its input on the next animation frame, which some browsers
+      // no longer treat as a user gesture, so the lock can silently fail.
+      if (!document.pointerLockElement && canvas.requestPointerLock) {
+        try { canvas.requestPointerLock(); } catch (e) { /* ignore */ }
+      }
     });
   }
   sync();
