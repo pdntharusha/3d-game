@@ -5,52 +5,89 @@ const WALK_SPEED = 5.0
 const SPRINT_SPEED = 8.0
 const JUMP_VELOCITY = 4.8
 const SENSITIVITY = 0.004
+const HEAD_STAGGER = 8.0
 
-#bob variables
-const BOB_FREQ = 2.4
-const BOB_AMP = 0.08
+# Bob variables
+const BOB_FREQ = 1.5
+const BOB_AMP = 0.018
 var t_bob = 0.0
 
-#fov variables
+# FOV variables
 const BASE_FOV = 75.0
 const FOV_CHANGE = 1.5
 
-# Get the gravity from the project settings to be synced with RigidBody nodes.
+# Gravity
 var gravity = 9.8
+
+#bullet
+var bullet = load("res://bullet.tscn")
+
+
+
+signal player_hit()
 
 @onready var head = $Node3D
 @onready var camera = $Node3D/Camera3D
+@onready var gun_anim = $Node3D/Camera3D/Weapon/AnimationPlayer
+@onready var gun_barrel = $Node3D/Camera3D/Weapon/RayCast3D
 
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-
+	speed = WALK_SPEED  # Initialize speed
 
 func _unhandled_input(event):
 	if event is InputEventMouseMotion:
-		head.rotate_y(-event.relative.x * SENSITIVITY)
-		camera.rotate_x(-event.relative.y * SENSITIVITY)
-		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-40), deg_to_rad(60))
+		if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
+			head.rotate_y(-event.relative.x * SENSITIVITY)
+			camera.rotate_x(-event.relative.y * SENSITIVITY)
+			camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-40), deg_to_rad(60))
 
 
 func _physics_process(delta):
-	# Add the gravity.
+	# Check if the shoot button is being held down
+	if Input.is_action_pressed("shoot"):
+		# Only shoot if the gun animation is not already playing (prevents firing too fast)
+		if !gun_anim.is_playing():
+			gun_anim.play("shoot")
+			
+			# Create a new bullet instance
+			var instance = bullet.instantiate()
+			
+			# Set the bullet's position and direction based on the gun barrel
+			instance.position = gun_barrel.global_position
+			
+			# Ensure the bullet's forward direction matches the gun barrel's
+			instance.global_transform = gun_barrel.global_transform
+			
+			# Add the bullet to the scene (e.g., to a dedicated bullets node or scene root)
+			get_tree().root.add_child(instance)
+	else:
+		# If the shoot button is not pressed, stop the animation if necessary
+		if gun_anim.is_playing():
+			gun_anim.stop()
+		
+	
+			
+			
+	# Gravity
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 
-	# Handle Jump.
+	# Handle Jump
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 	
-	# Handle Sprint.
+	# Handle Sprint
 	if Input.is_action_pressed("sprint"):
 		speed = SPRINT_SPEED
 	else:
 		speed = WALK_SPEED
 
-	# Get the input direction and handle the movement/deceleration.
+	# Get input direction and handle movement
 	var input_dir = Input.get_vector("left", "right", "up", "down")
 	var direction = (head.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	
 	if is_on_floor():
 		if direction:
 			velocity.x = direction.x * speed
@@ -62,20 +99,24 @@ func _physics_process(delta):
 		velocity.x = lerp(velocity.x, direction.x * speed, delta * 3.0)
 		velocity.z = lerp(velocity.z, direction.z * speed, delta * 3.0)
 	
-	# Head bob
+	# Head bobbing
 	t_bob += delta * velocity.length() * float(is_on_floor())
 	camera.transform.origin = _headbob(t_bob)
 	
-	# FOV
+	# FOV adjustment
 	var velocity_clamped = clamp(velocity.length(), 0.5, SPRINT_SPEED * 2)
 	var target_fov = BASE_FOV + FOV_CHANGE * velocity_clamped
 	camera.fov = lerp(camera.fov, target_fov, delta * 8.0)
 	
 	move_and_slide()
 
-
 func _headbob(time) -> Vector3:
 	var pos = Vector3.ZERO
 	pos.y = sin(time * BOB_FREQ) * BOB_AMP
 	pos.x = cos(time * BOB_FREQ / 2) * BOB_AMP
 	return pos
+
+func _hit(dir: Vector3):
+	emit_signal("player_hit")
+	print("Player hit signal emitted")
+	velocity += dir * HEAD_STAGGER

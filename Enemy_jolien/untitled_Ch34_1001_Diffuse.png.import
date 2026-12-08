@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dww83mabee056"
-path.s3tc="res://.godot/imported/Jollen_Ch34_1001_Normal.png-d676786ae5c83338e836d38a430b6e52.s3tc.ctex"
+uid="uid://co3sdkpc2yyhq"
+path.s3tc="res://.godot/imported/untitled_Ch34_1001_Diffuse.png-b86e903c3fdc82d17f71516b1a40eb96.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "94cdf852d35c8a61756eb00da11b63f4"
+"md5": "87f86c42cc5434f999bb693222806ea0"
 }
 
 [deps]
 
-source_file="res://Enemy/Jollen_Ch34_1001_Normal.png"
-dest_files=["res://.godot/imported/Jollen_Ch34_1001_Normal.png-d676786ae5c83338e836d38a430b6e52.s3tc.ctex"]
+source_file="res://Enemy_jolien/untitled_Ch34_1001_Diffuse.png"
+dest_files=["res://.godot/imported/untitled_Ch34_1001_Diffuse.png-b86e903c3fdc82d17f71516b1a40eb96.s3tc.ctex"]
 
 [params]
 
@@ -23,12 +23,12 @@ compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1
-compress/normal_map=1
+compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
-roughness/mode=1
-roughness/src_normal="res://Enemy/Jollen_Ch34_1001_Normal.png"
+roughness/mode=0
+roughness/src_normal=""
 process/fix_alpha_border=true
 process/premult_alpha=false
 process/normal_map_invert_y=false

@@ -1,7 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://bp3ugj2yng8m6"]
+[gd_scene load_steps=7 format=3 uid="uid://bp3ugj2yng8m6"]
 
 [ext_resource type="PackedScene" uid="uid://dky3t0oelnh3d" path="res://sketchfab_scene.tscn" id="1_8rf5a"]
 [ext_resource type="Script" path="res://Player1.gd" id="1_aje1v"]
+[ext_resource type="PackedScene" uid="uid://ca6vgxtc5r71f" path="res://weapon.tscn" id="3_u10ao"]
+[ext_resource type="PackedScene" uid="uid://birjqww1tguut" path="res://scene/animated_sword/Aura_Sword.tscn" id="4_ipokd"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_dbplm"]
 
@@ -13,17 +15,26 @@ script = ExtResource("1_aje1v")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0.224306, 0)
+cast_shadow = 0
 mesh = SubResource("CapsuleMesh_dbplm")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0.20563, 0)
 shape = SubResource("CapsuleShape3D_01set")
 
-[node name="Sketchfab_Scene" parent="." instance=ExtResource("1_8rf5a")]
-transform = Transform3D(0.052871, -0.0513782, 0.0445052, 0, 0.0818426, 0.0944817, -0.0342588, -0.0792911, 0.0686841, 0.0930312, 0.249711, -0.143463)
-
 [node name="Node3D" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.511015, 0.0191505)
 
 [node name="Camera3D" type="Camera3D" parent="Node3D"]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0.126252)
+
+[node name="Weapon" parent="Node3D/Camera3D" instance=ExtResource("3_u10ao")]
+transform = Transform3D(0.0245866, 0, 0.399244, 0, 0.4, 0, -0.399244, 0, 0.0245866, 0.212984, -0.232795, -0.241536)
+
+[node name="Sketchfab_Scene" parent="Node3D/Camera3D" instance=ExtResource("1_8rf5a")]
+transform = Transform3D(0.105742, -0.102756, 0.0890104, 0, 0.163685, 0.188963, -0.0685176, -0.158582, 0.137368, 0.186062, -0.522608, -0.325226)
+visible = false
+
+[node name="Aura_Sword" parent="Node3D/Camera3D" instance=ExtResource("4_ipokd")]
+transform = Transform3D(0.13047, 0.0466127, -0.266092, 0.229436, 0.136872, 0.136474, 0.142606, -0.262856, 0.0238767, -0.0132103, -0.392821, -0.774106)
+visible = false

@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bth3ejlrlq6tj"
-path="res://.godot/imported/Jollen.glb-10e01830286b7858b1bb69c106064fac.scn"
+uid="uid://crk37iyhsqm41"
+path="res://.godot/imported/Scifi Sniper.glb-7b76565ef0e8bdc784595619ee111046.scn"
 
 [deps]
 
-source_file="res://Enemy/Jollen.glb"
-dest_files=["res://.godot/imported/Jollen.glb-10e01830286b7858b1bb69c106064fac.scn"]
+source_file="res://script/Scifi Sniper.glb"
+dest_files=["res://.godot/imported/Scifi Sniper.glb-7b76565ef0e8bdc784595619ee111046.scn"]
 
 [params]
 

@@ -108,7 +108,6 @@ void fragment() {
 
 }
 "
-graph_offset = Vector2(-521.758, 206.502)
 flags/unshaded = true
 nodes/fragment/0/position = Vector2(640, 180)
 nodes/fragment/3/node = SubResource("VisualShaderNodeColorParameter_ymri0")
