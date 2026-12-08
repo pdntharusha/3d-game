@@ -192,7 +192,10 @@ func _update_animation() -> void:
 
 ## Called by the attack animation (method track).
 func _hit_finished() -> void:
-	if state == State.DEAD or _attack_cd > 0.0:
+	if state == State.DEAD:
+		return
+	Sfx.play_at("swing", global_position, -5.0, randf_range(0.9, 1.1))
+	if _attack_cd > 0.0:
 		return
 	if player == null or not is_instance_valid(player):
 		return
@@ -215,6 +218,7 @@ func _on_area_3d_body_part_hit(dam) -> void:
 
 	_is_alerted = true
 	health -= float(dam)
+	Sfx.play_at("enemy_hit", global_position, -4.0, randf_range(0.9, 1.15))
 	_set_flash(true)
 	_flash_timer = 0.12
 	_stagger = stagger_time
@@ -233,6 +237,7 @@ func _die() -> void:
 	state = State.DEAD
 	health = 0.0
 	velocity = Vector3.ZERO
+	Sfx.play_at("enemy_death", global_position, -3.0, randf_range(0.92, 1.05))
 	_set_flash(false)
 
 	# Stop taking hits and stop blocking the player, but keep standing on the floor.

@@ -123,6 +123,7 @@ func _try_attack() -> void:
 	if _attack_cd > 0.0:
 		return
 	_attack_cd = attack_cooldown
+	Sfx.play_at("swing", global_position, -5.0, randf_range(0.9, 1.1))
 	if player.has_method("_hit"):
 		player.call("_hit", global_position.direction_to(player.global_position))
 

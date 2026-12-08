@@ -20,6 +20,7 @@ func _process(delta):
 		mesh.visible = false
 		particles.emitting = true
 		ray.enabled = false
+		Sfx.play_at("impact", global_position, -6.0, randf_range(0.9, 1.1))
 		_damage(ray.get_collider())
 		await get_tree().create_timer(1.0).timeout
 		queue_free()

@@ -33,6 +33,8 @@ enemy chases you through it.
 - **Interactive grass** — `SimpleGrassTextured` addon with wind, player-push and
   turbulence shader globals.
 - **4K PBR materials** — albedo / normal / roughness / AO texture sets for terrain.
+- **Audio** — weapon, impact, hit, death and footstep effects plus a 24-second ambient
+  loop, all synthesized locally and played through a pooled audio manager.
 
 ---
 
@@ -105,6 +107,39 @@ enemy chases you through it.
   group. Each body part emits `body_part_hit(damage)`, which the enemy listens to
   and subtracts from its health.
 - On death, the enemy plays a death animation and frees itself after a delay.
+
+---
+
+## Audio
+
+Every sound in the game is synthesized from scratch by `tools/generate_audio.py`
+(numpy for the waveforms, ffmpeg for the music OGG), so there are no third-party
+audio licences to worry about. Regenerate everything with:
+
+```bash
+python tools/generate_audio.py
+```
+
+| File | Used for |
+| --- | --- |
+| `sfx_shoot.wav` | Player weapon fire |
+| `sfx_impact.wav` | Bullet hitting anything |
+| `sfx_enemy_hit.wav` | Damage taken by an enemy |
+| `sfx_enemy_death.wav` | Enemy death |
+| `sfx_player_hit.wav` | Player taking damage |
+| `sfx_swing.wav` | Enemy melee attack |
+| `sfx_footstep_1..3.wav` | Player footsteps (randomised) |
+| `music_town.ogg` | 24 s seamless ambient loop |
+
+`audio_manager.gd` is registered as the **Sfx** autoload. It keeps a pool of 8
+non-positional and 24 positional players, so overlapping sounds never cut each other
+off:
+
+```gdscript
+Sfx.play("shoot", -3.0, randf_range(0.94, 1.06))
+Sfx.play_at("impact", global_position, -6.0)
+Sfx.play_music()
+```
 
 ---
 

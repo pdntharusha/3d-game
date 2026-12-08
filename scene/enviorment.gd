@@ -19,6 +19,7 @@ var enemy_scene = load("res://jolien.tscn")
 
 func _ready() -> void:
 	randomize()
+	Sfx.play_music()
 	if spawn_timer != null:
 		spawn_timer.wait_time = spawn_interval
 	spawn_enemy()

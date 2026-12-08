@@ -22,6 +22,9 @@ var gravity = 9.8
 #bullet
 var bullet = load("res://bullet.tscn")
 
+#footsteps
+var _step_accum := 0.0
+
 
 
 signal player_hit()
@@ -51,6 +54,7 @@ func _physics_process(delta):
 		# Only shoot if the gun animation is not already playing (prevents firing too fast)
 		if !gun_anim.is_playing():
 			gun_anim.play("shoot")
+			Sfx.play("shoot", -3.0, randf_range(0.94, 1.06))
 			
 			# Create a new bullet instance
 			var instance = bullet.instantiate()
@@ -110,6 +114,20 @@ func _physics_process(delta):
 	camera.fov = lerp(camera.fov, target_fov, delta * 8.0)
 	
 	move_and_slide()
+	_play_footsteps(delta)
+
+
+## Footsteps play every few metres walked, with a little pitch variation.
+func _play_footsteps(delta: float) -> void:
+	if not is_on_floor() or velocity.length() < 0.5:
+		_step_accum = 0.0
+		return
+
+	_step_accum += velocity.length() * delta
+	var stride := 2.6 if speed < SPRINT_SPEED else 3.4
+	if _step_accum >= stride:
+		_step_accum = 0.0
+		Sfx.play("footstep_%d" % (randi() % 3 + 1), -13.0, randf_range(0.92, 1.08))
 
 func _headbob(time) -> Vector3:
 	var pos = Vector3.ZERO
@@ -119,5 +137,6 @@ func _headbob(time) -> Vector3:
 
 func _hit(dir: Vector3):
 	emit_signal("player_hit")
+	Sfx.play("player_hit", -2.0, randf_range(0.95, 1.05))
 	print("Player hit signal emitted")
 	velocity += dir * HEAD_STAGGER
