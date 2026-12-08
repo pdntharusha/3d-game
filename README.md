@@ -42,12 +42,17 @@ enemy chases you through it.
 
 | Action | Input |
 | --- | --- |
+| Start playing (grab the mouse) | Click inside the game |
 | Move | `W` `A` `S` `D` |
 | Look | Mouse |
 | Sprint | `Shift` |
 | Jump | `Space` |
 | Shoot | Left Mouse Button |
 | Release mouse cursor | `Esc` |
+
+The cursor starts free so the game never traps your mouse. Click the game window
+to capture it — browsers only allow pointer lock during a click — and press `Esc`
+at any time to hand the cursor back.
 
 ---
 
