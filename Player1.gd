@@ -35,6 +35,7 @@ signal player_hit()
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	speed = WALK_SPEED  # Initialize speed
+	add_to_group("player")  # lets enemies find the player reliably
 
 func _unhandled_input(event):
 	if event is InputEventMouseMotion:
