@@ -244,6 +244,40 @@ const engine = new Engine(GODOT_CONFIG);
 	}
 }());
 		</script>
-	</body>
+	<style>
+  #play-hint {
+    position: fixed; inset: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: center;
+    font: 600 20px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #fff; text-align: center;
+    background: rgba(8, 12, 20, 0.55);
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+  #play-hint.hidden { opacity: 0; }
+  #play-hint span {
+    padding: 0.6em 1.2em; border-radius: 12px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  }
+  #play-hint small { display: block; margin-top: 0.5em; font-weight: 400; opacity: 0.8; }
+</style>
+<div id="play-hint">
+  <span>Click to play<small>WASD to move &middot; Mouse to look &middot; Esc releases the cursor</small></span>
+</div>
+<script>
+(function () {
+  var hint = document.getElementById("play-hint");
+  if (!hint) return;
+  function hide() { hint.classList.add("hidden"); }
+  window.addEventListener("pointerdown", hide, { once: true, capture: true });
+  window.addEventListener("keydown", hide, { once: true, capture: true });
+  document.addEventListener("pointerlockchange", function () {
+    if (document.pointerLockElement) hide();
+  });
+})();
+</script>
+</body>
 </html>
 

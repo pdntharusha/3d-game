@@ -3,6 +3,10 @@
 Godot 4.2 needs COOP/COEP headers for its threads, which GitHub Pages cannot
 send, so we register coi-serviceworker.js from the page itself.
 
+Browsers only grant pointer lock inside a user gesture, so the game starts with
+a free cursor. We add a small "click to play" overlay that disappears as soon as
+the player clicks into the canvas.
+
 Usage: python tools/web/postprocess.py <export_dir> <output_dir>
 """
 
@@ -13,7 +17,43 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SW_SRC = os.path.join(HERE, "coi-serviceworker.js")
 
-INJECT = '  <script src="coi-serviceworker.js"></script>\n'
+HEAD_INJECT = '  <script src="coi-serviceworker.js"></script>\n'
+
+HINT_HTML = """<style>
+  #play-hint {
+    position: fixed; inset: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: center;
+    font: 600 20px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #fff; text-align: center;
+    background: rgba(8, 12, 20, 0.55);
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+  #play-hint.hidden { opacity: 0; }
+  #play-hint span {
+    padding: 0.6em 1.2em; border-radius: 12px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  }
+  #play-hint small { display: block; margin-top: 0.5em; font-weight: 400; opacity: 0.8; }
+</style>
+<div id="play-hint">
+  <span>Click to play<small>WASD to move &middot; Mouse to look &middot; Esc releases the cursor</small></span>
+</div>
+<script>
+(function () {
+  var hint = document.getElementById("play-hint");
+  if (!hint) return;
+  function hide() { hint.classList.add("hidden"); }
+  window.addEventListener("pointerdown", hide, { once: true, capture: true });
+  window.addEventListener("keydown", hide, { once: true, capture: true });
+  document.addEventListener("pointerlockchange", function () {
+    if (document.pointerLockElement) hide();
+  });
+})();
+</script>
+"""
 
 
 def main():
@@ -28,14 +68,27 @@ def main():
     with open(index_path, "r", encoding="utf-8") as handle:
         html = handle.read()
 
+    changed = False
+
     if "coi-serviceworker.js" not in html:
         if "</head>" in html:
-            html = html.replace("</head>", INJECT + "</head>", 1)
+            html = html.replace("</head>", HEAD_INJECT + "</head>", 1)
         else:
-            html = INJECT + html
+            html = HEAD_INJECT + html
+        changed = True
+        print("  injected coi-serviceworker.js into index.html")
+
+    if "play-hint" not in html:
+        if "</body>" in html:
+            html = html.replace("</body>", HINT_HTML + "</body>", 1)
+        else:
+            html += HINT_HTML
+        changed = True
+        print("  injected click-to-play hint")
+
+    if changed:
         with open(index_path, "w", encoding="utf-8") as handle:
             handle.write(html)
-        print("  injected coi-serviceworker.js into index.html")
 
     shutil.copyfile(SW_SRC, os.path.join(out_dir, "coi-serviceworker.js"))
     print("  copied coi-serviceworker.js")
@@ -53,7 +106,7 @@ def main():
     print(f"  TOTAL                        {total / 1e6:8.2f} MB")
 
     if total > 95 * 1e6:
-        print("WARNING: total is close to GitHub's 100 MB per-file / repo limits.")
+        print("WARNING: total is close to GitHub's 100 MB / repo limits.")
 
 
 if __name__ == "__main__":
